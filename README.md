@@ -13,9 +13,9 @@ jobs:
     name: Combine dependabot pull requests
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       - name: Combine dependabot pull requests
-        uses: kuvaus/dependabot-group-merge-approve-action@v1
+        uses: kuvaus/dependabot-group-merge-approve-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
 ```
@@ -36,11 +36,11 @@ jobs:
     name: Combine dependabot pull requests
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       - name: Combine dependabot pull requests
-        uses: kuvaus/dependabot-group-merge-approve-action@v1
+        uses: kuvaus/dependabot-group-merge-approve-action@v2
         with:
-          prefix: "dependabot" # Prefix to find the pull requests.
+          botname: "dependabot" # Name of the bot. E.g. dependabot or renovate
           require_green: "true" # Require the pull requests to be green
           combined_pr_name: "combined" # Branch name for the combined pull request
           ignore: "ignore" # Ignore pull requests with this name
@@ -49,7 +49,7 @@ jobs:
           day: "Monday" # Run on a specific day, any Monday
           hour: "16" # Run after a specific hour, 4 PM
           wait: "1" # Wait N seconds before starting
-          merge_dependabot_individually: "false" # Merge individually instead of combining
+          merge_individually: "false" # Merge individually instead of combining
         env:
           GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
 ```
@@ -69,9 +69,9 @@ jobs:
     name: Combine dependabot pull requests
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       - name: Combine dependabot pull requests
-        uses: kuvaus/dependabot-group-merge-approve-action@v1
+        uses: kuvaus/dependabot-group-merge-approve-action@v2
         with:
           close_merged: "true"
           auto_merge_combined: "true"
@@ -97,15 +97,24 @@ jobs:
     name: Merge dependabot pull requests automatically
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       - name: Merge dependabot pull requests automatically
-        uses: kuvaus/dependabot-group-merge-approve-action@v1
+        uses: kuvaus/dependabot-group-merge-approve-action@v2
         with:
           merge_dependabot_individually: "true"
         env:
           GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
 ```
 
+#### Use on renovatebot instead of dependabot
+
+If you're using another bot, for example renovatebot, you can just change the `botname` parameter. The below script now searches the pull requests from `renovate[bot]` instead of `dependabot[bot]`. The action adds the `[bot]` suffix automatically.
+
+
+```yaml
+with:
+  botname: "renovate" # Name of the bot. E.g. dependabot or renovate
+```
 
 ## License
 

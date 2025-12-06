@@ -7,8 +7,8 @@ branding:
   icon: "git-pull-request"
 
 inputs:
-  prefix:
-    description: 'Prefix to find the pull requests.'
+  botname:
+    description: 'Name of the bot. E.g. dependabot or renovate'
     required: false
   require_green:
     description: 'Require the pull requests to be green'
@@ -34,41 +34,10 @@ inputs:
   wait:
     description: 'Wait N seconds before starting'
     required: false
-  merge_dependabot_individually:
-    description: 'Merge dependabot pull requests individually instead of combining'
+  merge_individually:
+    description: 'Merge pull requests individually instead of combining'
     required: false
 
 # runs:
-#   using: node16
-#   main: dist/index.js
-
-
-# This part is temporary to enable Node 20 support
-
-runs:
-  using: composite
-  steps:
-
-    - name: Setup Node
-      uses: actions/setup-node@v3
-      with:
-        node-version: ${{ inputs.node-version || '20' }}
-
-    - name: Action
-      run: |
-        node ${{ github.action_path }}/dist/index.js
-        echo "::set-output name=releasenotes::value1"
-      shell: ${{ (runner.os == 'Windows' && 'pwsh') || 'bash' }}
-      env:
-        INPUT_PREFIX:                        ${{ inputs.prefix }}
-        INPUT_REQUIRE_GREEN:                 ${{ inputs.require_green }}
-        INPUT_COMBINED_PR_NAME:              ${{ inputs.combined_pr_name }}
-        INPUT_IGNORE:                        ${{ inputs.ignore }}
-        INPUT_CLOSE_MERGED:                  ${{ inputs.close_merged }}
-        INPUT_AUTO_MERGE_COMBINED:           ${{ inputs.auto_merge_combined }}
-        INPUT_DAY:                           ${{ inputs.day }}
-        INPUT_HOUR:                          ${{ inputs.hour }}
-        INPUT_WAIT:                          ${{ inputs.wait }}
-        INPUT_MERGE_DEPENDABOT_INDIVIDUALLY: ${{ inputs.merge_dependabot_individually }}
-
-
+   using: node20
+   main: dist/index.js
